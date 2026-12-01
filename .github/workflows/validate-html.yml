@@ -1,0 +1,30 @@
+name: Validate HTML
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-html:
+    name: Validate HTML
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install HTML validator
+        run: npm install --no-save html-validate
+
+      - name: Validate HTML files
+        run: npx html-validate "**/*.html"
